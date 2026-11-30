@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BiruMart - Katalog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { brand: '#1E47FF', lime: '#CEF22C', bg: '#F3F5FF' },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-bg text-neutral-900 font-sans min-h-screen">
+  <div id="app"></div>
+  <div id="toast"></div>
+
+  <!-- URUTAN JS (jangan diubah) -->
+  <script src="js/data.js"></script>       <!-- 1. data produk -->
+  <script src="js/auth.js"></script>       <!-- 2. akun & login (dipakai state.js) -->
+  <script src="js/state.js"></script>      <!-- 3. utilitas, state, keranjang -->
+  <script src="js/components.js"></script> <!-- 4. komponen UI kecil -->
+  <script src="js/pages.js"></script>      <!-- 5. halaman-halaman -->
+  <script src="js/router.js"></script>     <!-- 6. perpindahan halaman -->
+  <script src="js/actions.js"></script>    <!-- 7. aksi tombol -->
+  <script src="js/main.js"></script>       <!-- 8. mulai aplikasi -->
+</body>
+</html>

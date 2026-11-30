@@ -1,0 +1,102 @@
+/* style.css - CSS tambahan di luar Tailwind (komponen .btn, .chip, .box, .qb, animasi, toast) */
+
+body {
+  background: linear-gradient(#F3F5FF 60%, #fff);
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.card {
+  transition: transform .2s, box-shadow .2s;
+  animation: fade .35s both;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(30, 71, 255, .18);
+}
+.qb {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: #CEF22C;
+  color: #1E47FF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform .15s;
+}
+.qb:active {
+  transform: scale(.88);
+}
+.chip {
+  border-radius: 9999px;
+  padding: .5rem 1.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: .2s;
+}
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #1E47FF;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 1rem;
+  font-size: 1.25rem;
+  transition: .2s;
+}
+.btn:hover {
+  background: #1636c9;
+}
+.btn:disabled {
+  background: #a3b1ff;
+  cursor: not-allowed;
+}
+.box {
+  border: 1px solid #1E47FF;
+  border-radius: .5rem;
+  background: #F3F5FF;
+  padding: 1.5rem;
+}
+.inp {
+  border: 1px solid #1E47FF;
+  border-radius: .5rem;
+  padding: .5rem .75rem;
+  width: 100%;
+  background: #fff;
+  color: #111;
+}
+#toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  align-items: center;
+}
+.toast {
+  background: #1E47FF;
+  color: #CEF22C;
+  padding: .6rem 1.4rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(30, 71, 255, .35);
+  animation: fade .25s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

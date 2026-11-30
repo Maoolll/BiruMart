@@ -1,0 +1,32 @@
+/* beranda.css - CSS EXTERNAL (file .css terpisah, dipanggil lewat <link>) untuk index.html */
+
+/* ===== 1. SELECTOR: element, class (.), id (#) ===== */
+html { scroll-behavior: smooth; }                /* selector ELEMENT */
+.kartu { background-color: #fff; }               /* selector CLASS */
+#hero-title { text-shadow: 0 2px 8px rgba(0, 0, 0, .25); }  /* selector ID */
+
+/* ===== 2. BOX MODEL: content, padding, border, margin ===== */
+.kartu {
+  padding: 1rem;                 /* padding: jarak isi ke border */
+  border: 2px solid #1E47FF;     /* border */
+  border-radius: 1rem;           /* border-radius: sudut membulat */
+  margin: 0 0 1rem;              /* margin: jarak ke elemen lain */
+}                                /* content = isi kartu (gambar & teks) */
+
+/* ===== 3. POSITION: static, relative, absolute, fixed, sticky ===== */
+.pos-static   { position: static; }     /* bawaan: mengikuti alur normal */
+.pos-relative { position: relative; }   /* jadi acuan untuk anak ber-absolute */
+.badge-abs    { position: absolute; top: .75rem; right: .75rem; }  /* relatif ke induk .pos-relative */
+#wa           { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; }  /* menempel di layar */
+#totop        { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; display: none; }
+#navbar       { position: sticky; top: 0; z-index: 40; }  /* menempel saat di-scroll */
+
+/* ===== 4. LAYOUT MULTI-KOLOM dengan CSS GRID ===== */
+.fitur-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));  /* kolom menyesuaikan lebar layar */
+  gap: 1rem;
+}
+
+/* ===== 5. CLEAR untuk float (float-nya ada di CSS internal index.html) ===== */
+.clearfix::after { content: ""; display: block; clear: both; }

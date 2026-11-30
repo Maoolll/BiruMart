@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BiruMart - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { brand: "#1E47FF", lime: "#CEF22C", bg: "#F3F5FF" },
+      fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] } } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-white font-sans grid place-items-center p-4">
+  <main class="w-full max-w-md bg-brand text-white rounded-[2rem] p-8 sm:p-12 shadow-2xl">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-center">Welcome Back</h1>
+    <hr class="border-t-2 border-white mt-6 mb-10">
+
+    <form id="login-form" novalidate>
+      <label for="acc" class="block font-bold text-lg">Account ID / Phone Number</label>
+      <input id="acc" type="text" inputmode="tel" autocomplete="username" class="w-full h-14 rounded-lg bg-white text-neutral-900 px-4 mt-1 outline-none focus:ring-4 focus:ring-lime">
+      <p id="err-acc" class="text-lime text-sm h-5 mt-1"></p>
+
+      <label for="pass" class="block font-bold text-lg mt-4">Password</label>
+      <input id="pass" type="password" data-pass autocomplete="current-password" class="w-full h-14 rounded-lg bg-white text-neutral-900 px-4 mt-1 outline-none focus:ring-4 focus:ring-lime">
+      <p id="err-pass" class="text-lime text-sm h-5 mt-1"></p>
+      <label class="flex items-center gap-2 text-sm"><input id="show" type="checkbox"> Tampilkan password</label>
+
+      <p id="err-form" class="text-lime font-semibold text-center h-6 mt-6"></p>
+      <p class="text-center font-light mt-2">Don't have an account? <a data-keep href="register.html" class="text-lime hover:underline">Register Here</a></p>
+      <button type="submit" class="w-full h-14 mt-3 rounded-full bg-lime text-brand text-2xl font-bold hover:brightness-95 transition">Log-in</button>
+    </form>
+    <p class="text-center mt-6 text-sm"><a href="index.html" class="underline">&larr; Kembali ke Beranda</a></p>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>

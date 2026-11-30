@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BiruMart - Beranda</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { brand: '#1E47FF', lime: '#CEF22C', bg: '#F3F5FF' },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS EXTERNAL: file terpisah -->
+  <link rel="stylesheet" href="css/beranda.css">
+
+  <!-- CSS INTERNAL: ditulis di dalam <style> pada halaman ini -->
+  <style>
+    /* background-image + background-position + background-size */
+    #hero {
+      background-image: linear-gradient(90deg, rgba(30,71,255,.95) 40%, rgba(30,71,255,.15)), url("img/banner.svg");
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+    }
+    /* FLOAT: gambar di kiri, teks mengalir di sebelah kanannya */
+    .tentang img { float: left; width: 220px; margin: 0 1.25rem .75rem 0; border-radius: 1rem; }
+    .clear-both { clear: both; }          /* CLEAR: berhenti di bawah elemen float */
+  </style>
+</head>
+
+<body class="bg-bg text-neutral-900 font-sans">
+
+  <!-- NAVBAR (position: sticky) + hyperlink antarhalaman -->
+  <header id="navbar" class="bg-brand text-white shadow-lg">
+    <div class="flex items-center justify-between gap-4 px-4 md:px-12 py-3">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-extrabold">
+        <img src="img/logo.svg" alt="Logo BiruMart" class="w-10 h-10">BiruMart
+      </a>
+      <button id="menu-btn" class="md:hidden text-3xl" aria-label="Buka menu">&#9776;</button>
+      <nav id="menu" class="hidden md:flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-6 font-medium absolute md:static top-16 left-0 right-0 bg-brand p-4 md:p-0">
+        <a href="index.html" class="hover:text-lime">Beranda</a>
+        <a href="shop.html" class="hover:text-lime">Katalog</a>
+        <a href="#tentang" class="hover:text-lime">Tentang</a>
+        <a href="#kontak" class="hover:text-lime">Kontak</a>
+        <span id="auth-area" class="flex items-center gap-3"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section id="hero" class="pos-relative text-white min-h-[420px] flex items-center px-6 md:px-16 py-12">
+    <span class="badge-abs bg-red-600 font-bold px-3 py-1 rounded-full text-sm">Diskon sampai 15%</span>
+    <div class="max-w-xl">
+      <h1 id="hero-title" class="text-4xl md:text-6xl font-extrabold leading-tight">Belanja Snack <span class="text-lime">Cepat</span> &amp; Hemat</h1>
+      <!-- CSS INLINE: ditulis langsung di atribut style -->
+      <p id="sapa" style="font-size: 1.125rem; margin: 1rem 0 1.5rem; opacity: .9;">Diantar ke seluruh Palembang atau ambil sendiri di toko.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="shop.html" class="bg-lime text-brand font-bold rounded-full px-6 py-3 hover:brightness-95">Belanja Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 md:px-8 py-10 space-y-14">
+
+    <!-- PRODUK UNGGULAN (diisi JavaScript) -->
+    <section>
+      <h2 class="text-3xl font-bold mb-2">SEDANG PROMO!</h2>
+      <p class="mb-5 text-neutral-600">Empat produk dengan diskon terbesar hari ini.</p>
+      <div id="unggulan" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- KEUNGGULAN (UNORDERED LIST di dalam CSS GRID) -->
+    <section>
+      <h2 class="text-3xl font-bold mb-4">Kenapa BiruMart?</h2>
+      <ul class="fitur-grid list-disc list-inside">
+        <li class="kartu">Harga jelas, diskon langsung terlihat</li>
+        <li class="kartu">Pengantaran cepat area Palembang</li>
+        <li class="kartu">Bayar di tempat, QRIS, transfer, atau e-wallet</li>
+        <li class="kartu">Ambil sendiri di toko tanpa ongkir</li>
+      </ul>
+    </section>
+
+    <!-- CARA BELANJA (ORDERED LIST) -->
+    <section>
+      <h2 class="text-3xl font-bold mb-4">Cara Belanja</h2>
+      <ol class="list-decimal list-inside space-y-1 text-lg">
+        <li>Daftar atau login ke akunmu.</li>
+        <li>Pilih produk di halaman Katalog.</li>
+        <li>Tambahkan ke keranjang, atur jumlahnya.</li>
+        <li>Checkout: pilih alamat dan metode bayar.</li>
+        <li>Tekan <b>Place Order</b>, lalu tunggu pesananmu.</li>
+      </ol>
+    </section>
+
+    <!-- TENTANG: FLOAT + CLEAR (position: static) -->
+    <section id="tentang" class="tentang clearfix pos-static">
+      <h2 class="text-3xl font-bold mb-3">Tentang Kami</h2>
+      <img src="img/toko.svg" alt="Ilustrasi toko BiruMart">
+      <p class="mb-3">BiruMart adalah minimarket online untuk camilan dan kebutuhan harian di Palembang. Kami ingin belanja kecil terasa mudah: cari produk, lihat harga setelah diskon, lalu pesan tanpa ribet.</p>
+      <p class="mb-3">Gambar toko di sebelah kiri memakai <code>float: left</code>, sehingga paragraf ini mengalir di sampingnya. Elemen di bawah memakai <code>clear: both</code> agar tidak ikut naik.</p>
+      <p class="clear-both font-semibold text-brand">Buka setiap hari, pukul 07.00 - 22.00 WIB.</p>
+    </section>
+
+    <!-- TABEL -->
+    <section>
+      <h2 class="text-3xl font-bold mb-4">Metode Pembayaran</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <caption class="text-left text-sm text-neutral-500 mb-2">Semua metode tanpa biaya admin.</caption>
+          <thead class="bg-brand text-white">
+            <tr><th class="p-3">Metode</th><th class="p-3">Keterangan</th><th class="p-3">Biaya admin</th></tr>
+          </thead>
+          <tbody>
+            <tr class="border-b"><td class="p-3">Cash on Delivery</td><td class="p-3">Bayar tunai ke kurir</td><td class="p-3">Rp. 0</td></tr>
+            <tr class="border-b bg-white"><td class="p-3">QRIS</td><td class="p-3">Scan dari semua e-wallet dan m-banking</td><td class="p-3">Rp. 0</td></tr>
+            <tr class="border-b"><td class="p-3">Transfer BCA</td><td class="p-3">Transfer ke rekening toko</td><td class="p-3">Rp. 0</td></tr>
+            <tr class="border-b bg-white"><td class="p-3">E-Wallet</td><td class="p-3">GoPay / OVO</td><td class="p-3">Rp. 0</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3" class="p-3 text-sm text-neutral-500">Ongkir flat Rp. 5.000 untuk Delivery; Pick-up gratis.</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ (DESCRIPTION LIST) -->
+    <section>
+      <h2 class="text-3xl font-bold mb-4">Pertanyaan Umum</h2>
+      <dl class="space-y-3">
+        <dt class="font-semibold">Apa itu voucher HEMAT5K?</dt>
+        <dd class="ml-5 text-neutral-600">Potongan Rp. 5.000 untuk belanja minimal Rp. 20.000 (setelah diskon).</dd>
+        <dt class="font-semibold">Bagaimana mendapatkan gratis ongkir?</dt>
+        <dd class="ml-5 text-neutral-600">Pakai voucher ONGKIRFREE pada mode Delivery, atau pilih Pick-up.</dd>
+        <dt class="font-semibold">Apakah pesanan bisa diulang?</dt>
+        <dd class="ml-5 text-neutral-600">Bisa, tombol <i>Pesan Lagi</i> ada di Riwayat Pesanan.</dd>
+      </dl>
+    </section>
+
+    <!-- AUDIO & VIDEO -->
+    <section class="grid md:grid-cols-2 gap-6 items-start">
+      <div>
+        <h2 class="text-2xl font-bold mb-3">Video Promo</h2>
+        <video controls loop muted class="w-full rounded-2xl" width="640">
+          <source src="media/promo.mp4" type="video/mp4">
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
+    </section>
+
+    <!-- IFRAME: konten eksternal (Google Maps) -->
+    <section>
+      <h2 class="text-3xl font-bold mb-4">Lokasi Kami</h2>
+      <iframe title="Peta lokasi BiruMart, Palembang" src="https://www.google.com/maps?q=Palembang&output=embed"
+              class="w-full h-72 md:h-96 rounded-2xl border-0" loading="lazy"></iframe>
+    </section>
+
+    <!-- FORMULIR KONTAK (+ validasi JavaScript) -->
+    <section id="kontak">
+      <h2 class="text-3xl font-bold mb-4">Hubungi Kami</h2>
+      <form id="form-kontak" novalidate class="kartu grid md:grid-cols-2 gap-4">
+        <div>
+          <label for="c-nama" class="font-semibold">Nama</label>
+          <input id="c-nama" type="text" class="w-full border rounded-lg p-3 mt-1">
+          <p id="err-c-nama" class="text-red-600 text-sm h-5"></p>
+        </div>
+        <div>
+          <label for="c-email" class="font-semibold">Email</label>
+          <input id="c-email" type="email" class="w-full border rounded-lg p-3 mt-1">
+          <p id="err-c-email" class="text-red-600 text-sm h-5"></p>
+        </div>
+        <div>
+          <label for="c-kat" class="font-semibold">Topik</label>
+          <select id="c-kat" class="w-full border rounded-lg p-3 mt-1 bg-white">
+            <option>Pertanyaan produk</option><option>Pesanan saya</option><option>Saran &amp; kritik</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend class="font-semibold">Balasan lewat</legend>
+          <label class="mr-4"><input type="radio" name="balas" checked> Email</label>
+          <label><input type="radio" name="balas"> WhatsApp</label>
+        </fieldset>
+        <div class="md:col-span-2">
+          <label for="c-pesan" class="font-semibold">Pesan</label>
+          <textarea id="c-pesan" rows="4" class="w-full border rounded-lg p-3 mt-1"></textarea>
+          <p id="err-c-pesan" class="text-red-600 text-sm h-5"></p>
+        </div>
+        <div class="md:col-span-2">
+          <label><input id="c-setuju" type="checkbox"> Saya setuju data ini dipakai untuk membalas pesan.</label>
+          <p id="err-c-setuju" class="text-red-600 text-sm h-5"></p>
+        </div>
+        <button type="submit" class="md:col-span-2 bg-brand text-white font-bold rounded-full py-3 hover:bg-blue-700">Kirim Pesan</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-brand text-white text-center py-6 px-4">
+    <p>&copy; 2026 BiruMart - Palembang</p>
+    <p class="text-sm mt-1"><a href="shop.html" class="underline">Katalog</a> | <a href="login.html" class="underline">Login</a> | <a href="register.html" class="underline">Daftar</a></p>
+  </footer>
+
+  <!-- position: fixed -->
+  <a id="wa" href="https://wa.me/6283164303028" target="_blank" rel="noopener" class="bg-green-500 text-white font-bold rounded-full px-5 py-3 shadow-lg">WhatsApp</a>
+  <button id="totop" class="bg-lime text-brand font-bold rounded-full w-12 h-12 shadow-lg" aria-label="Ke atas">&uarr;</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
