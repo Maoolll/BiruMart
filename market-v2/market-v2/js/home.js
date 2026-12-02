@@ -12,11 +12,15 @@ const rupiah = (n) => "Rp. " + Math.round(n).toLocaleString("id-ID");
 
 console.log(namaToko, { totalProduk, kategori, rataDiskon, termurah });  // tampil di Console (F12)
 
+const gambarProduk = (p) => p.img
+  ? `<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">`
+  : `<div class="w-full h-full grid place-items-center text-6xl" style="background:${p.color}">${p.emoji}</div>`;
+
 // ===== 2. PRODUK UNGGULAN: MANIPULASI DOM (4 produk diskon terbesar) =====
 const unggulan = [...PRODUCTS].sort((a, b) => b.disc - a.disc).slice(0, 4);
 document.getElementById("unggulan").innerHTML = unggulan.map((p) => `
   <a href="shop.html#/product/${p.id}" class="kartu pos-relative block hover:-translate-y-1 transition">
-    <div class="aspect-square rounded-xl grid place-items-center text-6xl" style="background:${p.color}">${p.emoji}</div>
+    <div class="aspect-square rounded-xl overflow-hidden">${gambarProduk(p)}</div>
     ${p.disc ? `<span class="badge-abs bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">-${p.disc}%</span>` : ""}
     <h3 class="mt-2 font-semibold truncate">${p.name}</h3>
     <p class="${p.disc ? "text-red-600" : ""} font-bold">${rupiah(p.price * (1 - p.disc / 100))}</p>
